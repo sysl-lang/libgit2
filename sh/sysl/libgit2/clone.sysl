@@ -1,6 +1,7 @@
 module sh.sysl.libgit2
 
 import sh.sysl.libgit2.c
+import sysl.raw.ptr_cast
 import sysl.text.cstring
 
 /** How far a fetch has got: `git_indexer_progress`. */

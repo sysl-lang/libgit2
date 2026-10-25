@@ -7,6 +7,7 @@ module sh.sysl.libgit2
 import sh.sysl.libgit2.c
 import sysl.buf.{Buf, buf}
 import sysl.fs.{make_dir, read_text, remove_file, write_text}
+import sysl.raw.ptr_cast
 import sysl.text.{Search, split}
 
 /** Two commits: `a.txt` changed, `c.txt` deleted, `d.txt` added, `b.txt` untouched. */

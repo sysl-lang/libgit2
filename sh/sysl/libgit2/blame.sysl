@@ -2,6 +2,7 @@ module sh.sysl.libgit2
 
 import sh.sysl.libgit2.c
 import sysl.buf.{Buf, buf}
+import sysl.raw.ptr_cast
 import sysl.text.cstring
 
 /** A run of consecutive lines that came from one commit, copied out of libgit2's blame. Line numbers

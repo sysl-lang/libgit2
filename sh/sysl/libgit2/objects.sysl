@@ -2,6 +2,7 @@ module sh.sysl.libgit2
 
 import sh.sysl.libgit2.c
 import sysl.buf.{Buf, buf}
+import sysl.raw.ptr_cast
 import sysl.text.cstring
 
 /** What kind of object an id names: `git_object_t`. */
@@ -242,10 +243,11 @@ struct Blob
 
     /** The content as it is stored, **borrowed from libgit2**, beside the blob that owns it.
      *
-     * The slice points into the blob's own buffer, so it is valid exactly while the blob is — and a
-     * slice cannot yet keep a C owner alive by itself, so the two are handed back together and the
-     * slice must not be kept past the `Content` it came in. Copy it (`content.bytes.copy()`, or
-     * [text]) to keep the bytes.
+     * The slice points into the blob's own buffer, so it is valid exactly while the blob is. A slice
+     * over memory C owns has a null owner word, so it cannot hold the blob itself (the compiler
+     * checks such a view only when its member is marked `@views(self)`); the two are therefore
+     * handed back together, and the slice must not be kept past the `Content` it came in. Copy it
+     * (`content.bytes.copy()`, or [text]) to keep the bytes.
      */
     content(&self) -> Content = Content(self, c.blob_rawcontent(self.raw)[0..<self.len()])
 end Blob

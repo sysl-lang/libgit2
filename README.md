@@ -98,9 +98,10 @@ file. `set_search_path(Global, dir)` (`GIT_OPT_SET_SEARCH_PATH`) moves those lev
 is how the tests shut them out.
 
 **A blob's raw bytes are borrowed.** `Blob.content()` answers a `Content`: the slice into libgit2's
-buffer, together with the `&Blob` that keeps the buffer alive. A slice cannot yet keep a C owner alive
-by itself, so the slice must not be kept longer than the `Content` it came in. `Blob.text()` copies
-the bytes instead.
+buffer, together with the `&Blob` that keeps the buffer alive. A slice over memory C owns has no
+owner word to hold the blob (sysl 0.6.0 checks such a view only for a member marked `@views(self)`),
+so the slice must not be kept longer than the `Content` it came in. `Blob.text()` copies the bytes
+instead.
 
 ## The survey: what is bound, and what is deliberately absent
 
@@ -147,8 +148,10 @@ default).
 
 ## Gaps found in sysl
 
-- **A slice over memory C owns cannot keep the C owner alive** (already decided for alpha.13).
-  `Blob.content()` returns the slice beside the `&Blob` because it cannot make the slice carry it.
+- **A slice over memory C owns cannot keep the C owner alive**, by design: its owner word is null.
+  Since sysl 0.6.0 a member marked `@views(self)` has the compiler refuse every use of the view
+  that could outlive its receiver; `Blob.content()` instead returns the slice beside the `&Blob`, so
+  the pair can be stored and passed together.
 
 ## Tests
 

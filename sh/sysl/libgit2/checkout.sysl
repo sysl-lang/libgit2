@@ -1,6 +1,7 @@
 module sh.sysl.libgit2
 
 import sh.sysl.libgit2.c
+import sysl.raw.ptr_cast
 import sysl.text.cstring
 
 /** How far a checkout has got: the path it just wrote (none for the first call), and the steps done

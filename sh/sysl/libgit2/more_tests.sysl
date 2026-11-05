@@ -43,14 +43,14 @@ diff_trees_matches_git()
 
     val deltas = diff.deltas()
 
-    assert_eq(deltas.at(0).status, Modified)
-    assert_eq(deltas.at(0).new_file.path, "a.txt")
-    assert_eq(deltas.at(0).new_file.id.hex(), git1(dir, ["rev-parse", "HEAD:a.txt"]))
-    assert_eq(deltas.at(1).status, Deleted)
-    assert_eq(deltas.at(1).old_file.path, "c.txt")
-    assert(deltas.at(1).new_file.id.is_zero())
-    assert_eq(deltas.at(2).status, Added)
-    assert_eq(deltas.at(2).new_file.mode, File)
+    assert_eq(deltas[0].status, Modified)
+    assert_eq(deltas[0].new_file.path, "a.txt")
+    assert_eq(deltas[0].new_file.id.hex(), git1(dir, ["rev-parse", "HEAD:a.txt"]))
+    assert_eq(deltas[1].status, Deleted)
+    assert_eq(deltas[1].old_file.path, "c.txt")
+    assert(deltas[1].new_file.id.is_zero())
+    assert_eq(deltas[2].status, Added)
+    assert_eq(deltas[2].new_file.mode, File)
     assert_eq(diff.patch_of(0).expect("a.txt's patch"),
               git(dir, ["diff", first.hex(), second.hex(), "--", "a.txt"]))
 
@@ -145,7 +145,7 @@ diff_foreach_matches_git()
     assert_eq(headers, want_headers)
     assert_eq(body, want_body)
 
-    events.at(0) match
+    events[0] match
         FileChanged(d) -> assert_eq(d.new_file.path, "a.txt")
         _ -> assert(false, "the first event is the first file")
 
@@ -254,15 +254,15 @@ blame_matches_git()
 
     val hunks = repo.blame("f.txt").expect("blamed")
 
-    assert_eq(hunks.at(0).commit, first)
-    assert_eq(hunks.at(1).commit, second)
-    assert_eq(hunks.at(0).author, Some(ANN))
-    assert_eq(hunks.at(0).orig_path, "f.txt")
+    assert_eq(hunks[0].commit, first)
+    assert_eq(hunks[1].commit, second)
+    assert_eq(hunks[0].author, Some(ANN))
+    assert_eq(hunks[0].orig_path, "f.txt")
 
     val old = repo.blame("f.txt", newest = Some(first)).expect("blamed at the first commit")
 
     assert_eq(old.len(), 1)
-    assert_eq(old.at(0).lines, 3)
+    assert_eq(old[0].lines, 3)
 
 @test("blaming a path that is not in HEAD is NotFound")
 blame_missing_path()
@@ -397,8 +397,8 @@ clone_matches_git()
     assert_eq(git1(dest, ["rev-parse", "origin/feature"]), git1(src, ["rev-parse", "feature"]))
     assert_eq(git(dest, ["status", "--porcelain"]), "")
     assert(steps.len() > 0)
-    assert_eq(steps.at(steps.len() - 1).completed, 3)
-    assert_eq(steps.at(steps.len() - 1).total, 3)
+    assert_eq(steps[steps.len() - 1].completed, 3)
+    assert_eq(steps[steps.len() - 1].total, 3)
 
 @test("a clone may be bare, or check out another branch")
 clone_bare_and_branch()
@@ -455,18 +455,18 @@ credentials_answered()
     assert_eq(text(c.credential_get_username(out)), "ann")
     c.credential_free(out)
     assert_eq(asked.len(), 1)
-    assert_eq(asked.at(0).url, "https://example.com/r.git")
-    assert_eq(asked.at(0).username, Some("git"))
-    assert(asked.at(0).allows_password())
-    assert(asked.at(0).allows_ssh_key())
-    assert(!asked.at(0).allows_default())
+    assert_eq(asked[0].url, "https://example.com/r.git")
+    assert_eq(asked[0].username, Some("git"))
+    assert(asked[0].allows_password())
+    assert(asked[0].allows_ssh_key())
+    assert(!asked[0].allows_default())
 
     var none: *c.Credential = null
 
     assert_eq(credentials_asked(&none, c"https://example.com/r.git", null, c.CREDENTIAL_SSH_KEY,
                                 ptr_cast(&*watch)), c.PASSTHROUGH)
     assert(none == null)
-    assert_eq(asked.at(1).username, None)
+    assert_eq(asked[1].username, None)
 
 @test("with no credential callback a remote is passed through to libgit2's own refusal")
 credentials_absent()

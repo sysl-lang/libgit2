@@ -22,7 +22,7 @@ package {
   version = "0.1.0"
 
   // The compiler this was written and tested against.
-  sysl = "0.6.0"
+  sysl = "0.9.0"
 }
 
 // **`posix`, because git is files.** A repository is a directory, an index is a file, a checkout

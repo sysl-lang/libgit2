@@ -118,9 +118,7 @@ struct Error derives Eq
     class: Class
     message: string
 
-    /** `"<message>"`, as libgit2 wrote it. */
-    to_string(self) -> string = self.message
-
+/** `"<message>"`, as libgit2 wrote it. */
 impl Display for Error
     display(self, out: *Writer, fmt: FormatSpec) = display_str(self.message, out, fmt)
 

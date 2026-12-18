@@ -23,7 +23,7 @@ struct BlameHunk derives Eq, Display
     /** Whether the commit is the boundary of the blame — the oldest one looked at. */
     boundary: bool
 
-private hunk_from(h: *c.BlameHunk) -> BlameHunk =
+private hunk_from(h: *const c.BlameHunk) -> BlameHunk =
     BlameHunk(h.lines_in_hunk, Oid(h.final_commit_id), h.final_start_line_number,
               h.orig_start_line_number, text(h.orig_path),
               if h.final_signature == null then None else Some(signature_of(h.final_signature)),

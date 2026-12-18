@@ -52,7 +52,7 @@ signature_now(name: string, email: string) -> Result[Signature, Error]
     c.signature_free(out)
     Ok(s)
 
-private[libgit2] signature_of(p: *c.Signature) -> Signature =
+private[libgit2] signature_of(p: *const c.Signature) -> Signature =
     Signature(text(p.name), text(p.email), p.when.time, p.when.offset)
 
 /** A `git_signature` libgit2 allocated for one call, freed when the box goes. */
@@ -219,7 +219,7 @@ private[libgit2] mode_code(m: Mode) -> i32 = m match
 
 /** One entry of a tree: a **view** into the tree's own storage, which it keeps alive. */
 struct TreeEntry
-    private[libgit2] raw: *c.TreeEntry
+    private[libgit2] raw: *const c.TreeEntry
     private[libgit2] tree: &Tree
 
     name(self) -> string = text(c.tree_entry_name(self.raw))
@@ -261,7 +261,7 @@ impl Drop for Blob
 /** A blob's bytes, borrowed, beside the blob that keeps them alive. */
 struct Content
     blob: &Blob
-    bytes: []u8
+    bytes: []const u8
 
 /** An annotated tag. A lightweight tag is only a reference and has no object. */
 struct Tag
@@ -380,14 +380,14 @@ private[libgit2] create_commit(repo: &Repository, update_ref: Option[string], au
                                parents: []const &Commit) -> Result[Oid, Error]
     val a = raw_signature(author)?
     val m = raw_signature(committer)?
-    val ptrs: Buf[*c.Commit] = buf()
+    val ptrs: Buf[*const c.Commit] = buf()
 
     for p in parents do ptrs.push(p.raw)
 
     val name = cstring(update_ref.unwrap_or(""))
     var out = c.Oid([0; 20])
     val view = ptrs.view()
-    val parent_array: **c.Commit = if view.len == 0 then null else &view[0]
+    val parent_array: *const *const c.Commit = if view.len == 0 then null else &view[0]
 
     check(c.commit_create(&out, repo.raw, if update_ref.is_some() then name.ptr else null, a.raw,
                           m.raw, null, cstring(message).ptr, tree.raw, ptrs.len(), parent_array))?

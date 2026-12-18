@@ -76,7 +76,7 @@ enum DiffEvent derives Eq, Display
 private diff_file_of(f: c.DiffFile) -> DiffFile =
     DiffFile(text(f.path), Oid(f.id), long(f.size), mode_of(i32(f.mode)))
 
-private[libgit2] delta_of(d: *c.DiffDelta) -> Delta =
+private[libgit2] delta_of(d: *const c.DiffDelta) -> Delta =
     Delta(delta_status_of(d.status), diff_file_of(d.old_file), diff_file_of(d.new_file))
 
 private hunk_of(h: *c.DiffHunk) -> Hunk =

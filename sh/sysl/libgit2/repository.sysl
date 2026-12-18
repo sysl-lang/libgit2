@@ -288,7 +288,7 @@ private[libgit2] taken(b: *c.Buf) -> Result[string, Error]
 /** `n` bytes at `p`, copied into a `string`. libgit2's text is UTF-8 where git's is; where it is not
  * — a Latin-1 file's content in a patch — each invalid sequence becomes U+FFFD, since a `string` is
  * UTF-8 by construction. [Blob.content] is the way to the bytes as they are. */
-private[libgit2] from_bytes(p: *u8, n: usize) -> string
+private[libgit2] from_bytes(p: *const u8, n: usize) -> string
     if n == 0 then return ""
 
     val bytes = p[0..<n]

@@ -46,4 +46,4 @@ oid(hex: string) -> Result[Oid, Error]
     Ok(Oid(id))
 
 /** The id C answered through a pointer, copied. */
-private[libgit2] oid_at(p: *c.Oid) -> Oid = Oid(*p)
+private[libgit2] oid_at(p: *const c.Oid) -> Oid = Oid(*p)

@@ -10,7 +10,7 @@ tag and stash walks, and credentials are ordinary sysl closures.
 
 ```hocon
 dependencies {
-  libgit2 { git = "github.com/sysl-lang/libgit2", version = "0.1.1" }
+  libgit2 { git = "github.com/sysl-lang/libgit2", version = "0.1.2" }
 }
 ```
 

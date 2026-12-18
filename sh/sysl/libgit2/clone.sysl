@@ -46,7 +46,7 @@ private[libgit2] struct RemoteWatch
     transfer: Option[&Fn(TransferProgress) -> bool]
     credentials: Option[&Fn(CredentialRequest) -> Option[Credential]]
 
-private transferred(stats: *c.IndexerProgress, payload: *u8) -> i32
+private transferred(stats: *const c.IndexerProgress, payload: *u8) -> i32
     val w: *RemoteWatch = ptr_cast(payload)
 
     w.transfer match
@@ -62,13 +62,13 @@ private transferred(stats: *c.IndexerProgress, payload: *u8) -> i32
 /** The function libgit2 calls when a remote wants credentials, answering with what the closure
  * chose. `GIT_PASSTHROUGH` — "no answer from here" — where there is no closure or it answered
  * `None`, which makes libgit2 report `Auth` for a remote that insists. */
-private[libgit2] credentials_asked(out: **c.Credential, url: *u8, username: *u8, allowed: u32,
-                                   payload: *u8) -> i32
+private[libgit2] credentials_asked(out: **c.Credential, url: *const u8, username: *const u8,
+                                   allowed: u32, payload: *u8) -> i32
     val w: *RemoteWatch = ptr_cast(payload)
     val cb = w.credentials match
         Some(f) -> f
         None -> return c.PASSTHROUGH
-    val request = CredentialRequest(text(url), maybe_text(username), allowed)
+    val request = CredentialRequest(const_text(url), maybe_const_text(username), allowed)
 
     cb(request) match
         Some(Password(user, password)) ->

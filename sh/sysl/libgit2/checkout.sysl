@@ -16,10 +16,10 @@ private[libgit2] struct CheckoutWatch
     cb: &Fn(CheckoutProgress) -> unit
 
 /** The function libgit2 calls for checkout progress, finding the closure through the payload. */
-private[libgit2] checkout_progressed(path: *u8, completed: usize, total: usize, payload: *u8)
+private[libgit2] checkout_progressed(path: *const u8, completed: usize, total: usize, payload: *u8)
     val w: *CheckoutWatch = ptr_cast(payload)
 
-    w.cb(CheckoutProgress(maybe_text(path), completed, total))
+    w.cb(CheckoutProgress(maybe_const_text(path), completed, total))
 
 /** Fill `opts` — already initialised by `git_checkout_options_init` — with a strategy and a progress
  * callback. `watch` must outlive the call the options are passed to. */

@@ -34,10 +34,10 @@ private[libgit2] stash_drop(repo: &Repository, index: usize) -> Result[unit, Err
 private struct StashWalk
     cb: &Fn(StashEntry) -> bool
 
-private stash_seen(index: usize, message: *u8, id: *c.Oid, payload: *u8) -> i32
+private stash_seen(index: usize, message: *const u8, id: *const c.Oid, payload: *u8) -> i32
     val w: *StashWalk = ptr_cast(payload)
 
-    if w.cb(StashEntry(index, text(message), oid_at(id))) then 0 else 1
+    if w.cb(StashEntry(index, const_text(message), oid_at(id))) then 0 else 1
 
 private[libgit2] stash_foreach(repo: &Repository, cb: &Fn(StashEntry) -> bool) -> Result[unit, Error]
     val w: &StashWalk = StashWalk(cb)

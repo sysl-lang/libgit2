@@ -59,10 +59,10 @@ struct StatusEntry derives Eq, Display
 private struct StatusWalk
     cb: &Fn(string, Status) -> bool
 
-private status_seen(path: *u8, flags: u32, payload: *u8) -> i32
+private status_seen(path: *const u8, flags: u32, payload: *u8) -> i32
     val w: *StatusWalk = ptr_cast(payload)
 
-    if w.cb(text(path), Status(flags)) then 0 else 1
+    if w.cb(const_text(path), Status(flags)) then 0 else 1
 
 /** Report every path with something to say to `cb`, sorted byte-wise as git sorts, until it answers
  * `false`. Untracked files are listed one by one, as `git status --porcelain -uall` lists them;

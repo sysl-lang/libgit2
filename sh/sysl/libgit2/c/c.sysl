@@ -70,21 +70,21 @@ struct StrArray
     strings: **u8
     count: usize
 
-type CheckoutNotifyCb = *extern(i32, *u8, *DiffFile, *DiffFile, *DiffFile, *u8) -> i32
-type CheckoutProgressCb = *extern(*u8, usize, usize, *u8) -> unit
-type CheckoutPerfdataCb = *extern(*u8, *u8) -> unit
-type StatusCb = *extern(*u8, u32, *u8) -> i32
-type DiffFileCb = *extern(*DiffDelta, f32, *u8) -> i32
-type DiffBinaryCb = *extern(*DiffDelta, *u8, *u8) -> i32
-type DiffHunkCb = *extern(*DiffDelta, *DiffHunk, *u8) -> i32
-type DiffLineCb = *extern(*DiffDelta, *DiffHunk, *DiffLine, *u8) -> i32
-type DiffNotifyCb = *extern(*Diff, *DiffDelta, *u8, *u8) -> i32
-type DiffProgressCb = *extern(*Diff, *u8, *u8, *u8) -> i32
-type StashCb = *extern(usize, *u8, *Oid, *u8) -> i32
+type CheckoutNotifyCb = *extern(i32, *const u8, *const DiffFile, *const DiffFile, *const DiffFile, *u8) -> i32
+type CheckoutProgressCb = *extern(*const u8, usize, usize, *u8) -> unit
+type CheckoutPerfdataCb = *extern(*const u8, *u8) -> unit
+type StatusCb = *extern(*const u8, u32, *u8) -> i32
+type DiffFileCb = *extern(*const DiffDelta, f32, *u8) -> i32
+type DiffBinaryCb = *extern(*const DiffDelta, *const u8, *u8) -> i32
+type DiffHunkCb = *extern(*const DiffDelta, *const DiffHunk, *u8) -> i32
+type DiffLineCb = *extern(*const DiffDelta, *const DiffHunk, *const DiffLine, *u8) -> i32
+type DiffNotifyCb = *extern(*const Diff, *const DiffDelta, *const u8, *u8) -> i32
+type DiffProgressCb = *extern(*const Diff, *const u8, *const u8, *u8) -> i32
+type StashCb = *extern(usize, *const u8, *const Oid, *u8) -> i32
 type StashApplyProgressCb = *extern(i32, *u8) -> i32
-type TagForeachCb = *extern(*u8, *Oid, *u8) -> i32
-type CredentialAcquireCb = *extern(**Credential, *u8, *u8, u32, *u8) -> i32
-type IndexerProgressCb = *extern(*IndexerProgress, *u8) -> i32
+type TagForeachCb = *extern(*const u8, *Oid, *u8) -> i32
+type CredentialAcquireCb = *extern(**Credential, *const u8, *const u8, u32, *u8) -> i32
+type IndexerProgressCb = *extern(*const IndexerProgress, *u8) -> i32
 
 // `git_checkout_options`.
 struct CheckoutOptions

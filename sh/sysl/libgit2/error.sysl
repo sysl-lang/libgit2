@@ -1,7 +1,7 @@
 module sh.sysl.libgit2
 
 import sh.sysl.libgit2.c
-import sysl.text.from_cstring
+import sysl.text.{from_cstring, from_utf8}
 
 /** What a failing libgit2 call answered: the `git_error_code` it returned. */
 enum Code derives Eq, Display
@@ -172,6 +172,21 @@ private[libgit2] text(p: *u8) -> string = if p == null then "" else from_cstring
 
 /** A C string libgit2 owns, copied, or `None` where libgit2 answered null. */
 private[libgit2] maybe_text(p: *u8) -> Option[string] = if p == null then None else from_cstring(p).ok()
+
+/** A read-only C string libgit2 passes a callback, copied into a `string`; null reads as `""`. */
+private[libgit2] const_text(p: *const u8) -> string = maybe_const_text(p).unwrap_or("")
+
+/** A read-only C string, copied, or `None` where it is null or not valid UTF-8. */
+private[libgit2] maybe_const_text(p: *const u8) -> Option[string]
+    if p == null then return None
+
+    var n: usize = 0
+
+    while p[n] != 0
+        n += 1
+
+    from_utf8(p[0..<n]).ok()
+end maybe_const_text
 
 /** Make sure libgit2's global state is set up. `git_libgit2_init` counts its callers and is cheap
  * after the first, so every entry point that can be the first libgit2 call of a program makes it;

@@ -79,7 +79,7 @@ private diff_file_of(f: c.DiffFile) -> DiffFile =
 private[libgit2] delta_of(d: *const c.DiffDelta) -> Delta =
     Delta(delta_status_of(d.status), diff_file_of(d.old_file), diff_file_of(d.new_file))
 
-private hunk_of(h: *c.DiffHunk) -> Hunk =
+private hunk_of(h: *const c.DiffHunk) -> Hunk =
     Hunk(h.old_start, h.old_lines, h.new_start, h.new_lines,
          from_bytes(&h.header[0], h.header_len))
 
@@ -142,17 +142,17 @@ private struct DiffWalk
 // reported as a failure, so a stop answers 1.
 private answer(go_on: bool) -> i32 = if go_on then 0 else 1
 
-private file_seen(d: *c.DiffDelta, progress: f32, payload: *u8) -> i32
+private file_seen(d: *const c.DiffDelta, progress: f32, payload: *u8) -> i32
     val w: *DiffWalk = ptr_cast(payload)
 
     answer(w.cb(FileChanged(delta_of(d))))
 
-private hunk_seen(d: *c.DiffDelta, h: *c.DiffHunk, payload: *u8) -> i32
+private hunk_seen(d: *const c.DiffDelta, h: *const c.DiffHunk, payload: *u8) -> i32
     val w: *DiffWalk = ptr_cast(payload)
 
     answer(w.cb(HunkStarted(hunk_of(h))))
 
-private line_seen(d: *c.DiffDelta, h: *c.DiffHunk, l: *c.DiffLine, payload: *u8) -> i32
+private line_seen(d: *const c.DiffDelta, h: *const c.DiffHunk, l: *const c.DiffLine, payload: *u8) -> i32
     val w: *DiffWalk = ptr_cast(payload)
 
     answer(w.cb(LineOf(Line(l.origin, l.old_lineno, l.new_lineno, from_bytes(l.content, l.content_len)))))

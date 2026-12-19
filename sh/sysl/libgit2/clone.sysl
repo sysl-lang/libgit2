@@ -68,7 +68,7 @@ private[libgit2] credentials_asked(out: **c.Credential, url: *const u8, username
     val cb = w.credentials match
         Some(f) -> f
         None -> return c.PASSTHROUGH
-    val request = CredentialRequest(const_text(url), maybe_const_text(username), allowed)
+    val request = CredentialRequest(text(url), maybe_text(username), allowed)
 
     cb(request) match
         Some(Password(user, password)) ->

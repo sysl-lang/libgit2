@@ -52,7 +52,7 @@ struct Reference
 
     /** For a branch, its name without `refs/heads/`. */
     branch_name(self) -> Result[string, Error]
-        var out: *u8 = null
+        var out: *const u8 = null
 
         check(c.branch_name(&out, self.raw))?
         Ok(text(out))
@@ -178,7 +178,7 @@ private struct TagVisit
 private tag_visited(name: *const u8, id: *c.Oid, payload: *u8) -> i32
     val v: *TagVisit = ptr_cast(payload)
 
-    if v.cb(const_text(name), oid_at(id)) then 0 else 1
+    if v.cb(text(name), oid_at(id)) then 0 else 1
 
 private[libgit2] tag_foreach(repo: &Repository, cb: &Fn(string, Oid) -> bool) -> Result[unit, Error]
     val v: &TagVisit = TagVisit(cb)
